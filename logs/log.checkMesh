@@ -1,0 +1,117 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+/*   Windows 32 and 64 bit porting by blueCAPE: http://www.bluecape.com.pt   *\
+|  Based on Windows porting (2.0.x v4) by Symscape: http://www.symscape.com   |
+\*---------------------------------------------------------------------------*/
+Build  : 12-8e8552546d20
+Exec   : checkMesh -parallel
+Date   : Nov 22 2026
+Time   : 17:25:04
+Host   : "DESKTOP-0JBBCMA"
+PID    : 20204
+I/O    : uncollated
+Case   : C:/Users/Abrar_Nhavakar/Desktop/PortFolio/Msc_project/Wing_3D
+nProcs : 4
+Slaves : 
+3
+(
+"DESKTOP-0JBBCMA.15008"
+"DESKTOP-0JBBCMA.4144"
+"DESKTOP-0JBBCMA.25056"
+)
+
+Pstream initialised with:
+    floatTransfer      : false
+    nProcsSimpleSum    : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+SigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create polyMesh for time = 0
+
+Time = 0s
+
+Mesh stats
+    points:           3136164
+    faces:            8669664
+    internal faces:   8369139
+    cells:            2771527
+    faces per cell:   6.1478034
+    boundary patches: 10
+    point zones:      0
+    face zones:       0
+    cell zones:       0
+
+Overall number of cells of each type:
+    hexahedra:     2497239
+    prisms:        46452
+    wedges:        0
+    pyramids:      0
+    tet wedges:    92
+    tetrahedra:    0
+    polyhedra:     227744
+    Breakdown of polyhedra by number of faces:
+        faces   number of cells
+            4   4074
+            5   3980
+            6   29167
+            7   80842
+            8   7211
+            9   83051
+           10   512
+           11   87
+           12   16149
+           13   29
+           14   27
+           15   2389
+           16   5
+           17   11
+           18   210
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Number of regions: 1 (OK).
+
+Checking basic patch addressing...
+                   Patch    Faces   Points
+                   Inlet     1200     1271
+                  Outlet     1200     1271
+                  Bottom     1800     1891
+                     Top     1800     1891
+           Symmetry_Wall     9226     9879
+                    Side     2400     2501
+                    Wing   196777   205212
+
+Checking geometry...
+    Overall domain bounding box (-10 -10 0) (20 10 15)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Max cell openness = 7.4367998e-16 OK.
+    Max aspect ratio = 17.615212 OK.
+    Minimum face area = 8.4800585e-07. Maximum face area = 0.25173926.  Face area magnitudes OK.
+    Min volume = 1.7483568e-09. Max volume = 0.12553621.  Total volume = 8999.8892.  Cell volumes OK.
+    Mesh non-orthogonality Max: 64.998775 average: 8.6505062
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 3.2716695 OK.
+    Coupled point location match (average 0) OK.
+
+Mesh OK.
+
+End
+
+Finalising parallel run

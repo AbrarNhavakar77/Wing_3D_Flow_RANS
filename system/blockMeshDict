@@ -1,0 +1,41 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// background mesh: the 6 domain faces, 0.5 m cells
+convertToMeters 1;
+
+vertices
+(
+    (-10 -10  0) (20 -10  0) (20 10  0) (-10 10  0)
+    (-10 -10 15) (20 -10 15) (20 10 15) (-10 10 15)
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (60 40 30) simpleGrading (1 1 1)
+);
+
+boundary
+(
+    Inlet          { type patch;    faces ((0 4 7 3)); }
+    Outlet         { type patch;    faces ((1 2 6 5)); }
+    Bottom         { type patch;    faces ((0 1 5 4)); }
+    Top            { type patch;    faces ((3 7 6 2)); }
+    Symmetry_Wall  { type symmetry; faces ((0 3 2 1)); }
+    Side           { type patch;    faces ((4 5 6 7)); }
+);
+
+// ************************************************************************* //

@@ -1,0 +1,35 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      p;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// kinematic pressure p/rho
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform 0;
+
+boundaryField
+{
+    // processor, symmetry etc. patches (needed when 0 is copied into processor*)
+    #includeEtc "caseDicts/setConstraintTypes"
+
+    Inlet           { type zeroGradient; }
+    Outlet          { type fixedValue; value uniform 0; }
+    Top             { type freestreamPressure; freestreamValue uniform 0; value uniform 0; }
+    Bottom          { type freestreamPressure; freestreamValue uniform 0; value uniform 0; }
+    Side            { type freestreamPressure; freestreamValue uniform 0; value uniform 0; }
+    Symmetry_Wall   { type symmetry; }
+    Wing            { type zeroGradient; }
+}
+
+// ************************************************************************* //

@@ -1,0 +1,34 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      k;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform 0.0156328;
+
+boundaryField
+{
+    // processor, symmetry etc. patches (needed when 0 is copied into processor*)
+    #includeEtc "caseDicts/setConstraintTypes"
+
+    Inlet           { type fixedValue;  value uniform 0.0156328; }
+    Outlet          { type inletOutlet; inletValue uniform 0.0156328; value uniform 0.0156328; }
+    Top             { type inletOutlet; inletValue uniform 0.0156328; value uniform 0.0156328; }
+    Bottom          { type inletOutlet; inletValue uniform 0.0156328; value uniform 0.0156328; }
+    Side            { type inletOutlet; inletValue uniform 0.0156328; value uniform 0.0156328; }
+    Symmetry_Wall   { type symmetry; }
+    Wing            { type kqRWallFunction; value uniform 0.0156328; }
+}
+
+// ************************************************************************* //

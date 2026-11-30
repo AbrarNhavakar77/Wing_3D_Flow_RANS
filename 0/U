@@ -1,0 +1,35 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// M 0.3, AoA = 3 deg (inflow tilted, wing at 0 deg)
+dimensions      [0 1 -1 0 0 0 0];
+internalField   uniform (101.94778 5.34286 0);
+
+boundaryField
+{
+    // processor, symmetry etc. patches (needed when 0 is copied into processor*)
+    #includeEtc "caseDicts/setConstraintTypes"
+
+    Inlet           { type fixedValue;  value uniform (101.94778 5.34286 0); }
+    Outlet          { type inletOutlet; inletValue uniform (0 0 0); value uniform (101.94778 5.34286 0); }
+    Top             { type freestreamVelocity; freestreamValue uniform (101.94778 5.34286 0); value uniform (101.94778 5.34286 0); }
+    Bottom          { type freestreamVelocity; freestreamValue uniform (101.94778 5.34286 0); value uniform (101.94778 5.34286 0); }
+    Side            { type freestreamVelocity; freestreamValue uniform (101.94778 5.34286 0); value uniform (101.94778 5.34286 0); }
+    Symmetry_Wall   { type symmetry; }
+    Wing            { type noSlip; }
+}
+
+// ************************************************************************* //

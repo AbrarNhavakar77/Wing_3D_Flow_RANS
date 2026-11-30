@@ -1,0 +1,81 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+/*   Windows 32 and 64 bit porting by blueCAPE: http://www.bluecape.com.pt   *\
+|  Based on Windows porting (2.0.x v4) by Symscape: http://www.symscape.com   |
+\*---------------------------------------------------------------------------*/
+Build  : 12-8e8552546d20
+Exec   : C:/Users/ABRAR_~1/Desktop/BlueCFD/BLUECF~1/OpenFOAM-12/platforms/mingw_w64Gcc122DPInt32Opt/bin/blockMesh.exe
+Date   : Nov 22 2026
+Time   : 16:51:33
+Host   : "DESKTOP-0JBBCMA"
+PID    : 1644
+I/O    : uncollated
+Case   : C:/Users/Abrar_Nhavakar/Desktop/PortFolio/Msc_project/Wing_3D
+nProcs : 1
+SigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Reading "blockMeshDict"
+
+Creating block mesh from
+    "system/blockMeshDict"
+No non-linear block edges defined
+No non-planar block faces defined
+Creating topology blocks
+Creating topology patches
+
+Creating block mesh topology
+
+Check topology
+
+	Basic statistics
+		Number of internal faces : 0
+		Number of boundary faces : 6
+		Number of defined boundary faces : 6
+		Number of undefined boundary faces : 0
+	Checking patch -> block consistency
+
+Creating block offsets
+Creating merge list .
+
+Creating polyMesh from blockMesh
+Creating patches
+Creating cells
+Creating points with scale 1
+    Block 0 cell size :
+        i : 0.5
+        j : 0.5
+        k : 0.5
+
+No patch pairs to merge
+
+Writing polyMesh
+----------------
+Mesh Information
+----------------
+  boundingBox: (-10 -10 0) (20 10 15)
+  nPoints: 77531
+  nCells: 72000
+  nFaces: 221400
+  nInternalFaces: 210600
+----------------
+Patches
+----------------
+  patch 0 (start: 210600 size: 1200) name: Inlet
+  patch 1 (start: 211800 size: 1200) name: Outlet
+  patch 2 (start: 213000 size: 1800) name: Bottom
+  patch 3 (start: 214800 size: 1800) name: Top
+  patch 4 (start: 216600 size: 2400) name: Symmetry_Wall
+  patch 5 (start: 219000 size: 2400) name: Side
+
+End
+

@@ -1,0 +1,75 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+/*   Windows 32 and 64 bit porting by blueCAPE: http://www.bluecape.com.pt   *\
+|  Based on Windows porting (2.0.x v4) by Symscape: http://www.symscape.com   |
+\*---------------------------------------------------------------------------*/
+Build  : 12-8e8552546d20
+Exec   : C:/Users/ABRAR_~1/Desktop/BlueCFD/BLUECF~1/OpenFOAM-12/platforms/mingw_w64Gcc122DPInt32Opt/bin/surfaceFeatures.exe
+Date   : Nov 22 2026
+Time   : 16:51:34
+Host   : "DESKTOP-0JBBCMA"
+PID    : 21960
+I/O    : uncollated
+Case   : C:/Users/Abrar_Nhavakar/Desktop/PortFolio/Msc_project/Wing_3D
+nProcs : 1
+SigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Reading "surfaceFeaturesDict"
+
+Surface            : "Wing.stl"
+
+
+Feature line extraction is only valid on closed manifold surfaces.
+Statistics:
+Triangles    : 130032
+Vertices     : 65178
+Bounding Box : (0 -0.0059530702 -0.02) (1.0004776 0.15101385 5)
+
+
+Constructing feature set from included angle 2.6179939
+Selecting edges purely based on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial feature set:
+    feature points : 8
+    feature edges  : 1448
+    of which
+        region edges   : 322
+        external edges : 0
+        internal edges : 1126
+
+
+Final feature set:
+points      : 1444
+edges       : 1448
+boundingBox : (0.0033576635 -0.0059512923 -0.02) (1.0004776 0.15101385 5)
+point classification :
+    convex feature points          :        0
+    concave feature points         :        4
+    mixed feature points           :        4
+    other (non-feature) points     :     1436
+edge classification :
+    external (convex angle) edges  :        0
+    internal (concave angle) edges :     1126
+    flat region edges              :        0
+    open edges                     :      322
+    multiply connected edges       :        0
+
+Writing extendedFeatureEdgeMesh to "constant/extendedFeatureEdgeMesh/Wing.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "constant/geometry/Wing.eMesh"
+
+ExecutionTime = 0.567 s  ClockTime = 0 s
+
+End
+
