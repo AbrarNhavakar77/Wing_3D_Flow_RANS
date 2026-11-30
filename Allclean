@@ -1,0 +1,9 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1
+. $WM_PROJECT_DIR/bin/tools/CleanFunctions
+cleanCase
+rm -f constant/geometry/*.eMesh case.foam
+rm -rf constant/extendedFeatureEdgeMesh
+# put the first-order start scheme back for the next run
+sed -i 's/div(phi,U)      bounded Gauss linearUpwindV grad(U);/div(phi,U)      bounded Gauss upwind;/' system/fvSchemes
+rm -rf STL_repaired constant/geometry log.repair_wing

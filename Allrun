@@ -1,0 +1,51 @@
+#!/bin/sh
+# Wing, M 0.3, AoA 3 deg - blueCFD-Core 2024 (OpenFOAM-12), 4 cores
+#   blockMesh + snappyHexMesh (parallel) -> foamRun incompressibleFluid (parallel)
+#
+#   ./Allrun           mesh only if there is no mesh yet, then solve
+#   ./Allrun -remesh   always rebuild the mesh first (runs ./Allclean)
+cd "${0%/*}" || exit 1
+. $WM_PROJECT_DIR/bin/tools/RunFunctions
+
+# ---------------------------------------------------------------- mesh
+if [ "$1" = "-remesh" ] || [ ! -f processor0/constant/polyMesh/faces ]
+then
+    ./Allclean
+    # geometry: smooth/resample the wing and open the trailing edge (tools/repair_wing.py),
+    # then push the root 20 mm through the symmetry plane so snappy gets a clean cut
+    mkdir -p constant/geometry
+    python3 tools/repair_wing.py STL_original STL_repaired > log.repair_wing 2>&1 || exit 1
+    python3 tools/extend_wing_root.py STL_repaired/Wing.stl constant/geometry/Wing.stl 0.02 >> log.repair_wing 2>&1 || exit 1
+    runApplication blockMesh
+    runApplication surfaceFeatures
+    runApplication decomposePar -force
+    runParallel snappyHexMesh -overwrite
+    runParallel checkMesh
+else
+    echo "Mesh found in processor*/constant/polyMesh - skipping meshing (./Allrun -remesh to rebuild)"
+fi
+
+# ---------------------------------------------------------------- solve
+# fresh start: clear old results, copy the (uniform) 0 fields into each processor
+rm -f log.foamRun.* log.reconstructPar log.reconstructParMesh case.foam
+for d in processor*; do
+    find "$d" -mindepth 1 -maxdepth 1 -type d ! -name constant -exec rm -rf {} +
+    cp -r 0 "$d/0"
+done
+
+# stage 1: 300 iterations with first-order U (robust start)
+sed -i 's/div(phi,U)      bounded Gauss linearUpwindV grad(U);/div(phi,U)      bounded Gauss upwind;/' system/fvSchemes
+foamDictionary -entry endTime -set 300 system/controlDict
+runParallel -s stage1 foamRun
+
+# stage 2: second-order U to 3000 iterations (continues from 300)
+sed -i 's/div(phi,U)      bounded Gauss upwind;/div(phi,U)      bounded Gauss linearUpwindV grad(U);/' system/fvSchemes
+foamDictionary -entry endTime -set 3000 system/controlDict
+runParallel -s stage2 foamRun
+
+# ---------------------------------------------------------------- post
+if command -v reconstructParMesh >/dev/null 2>&1 && [ ! -f constant/polyMesh/faces ]; then
+    runApplication reconstructParMesh -constant
+fi
+runApplication reconstructPar -latestTime
+touch case.foam

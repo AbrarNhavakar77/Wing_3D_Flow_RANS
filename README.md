@@ -12,13 +12,11 @@ that 2D airfoil's performance survives in 3D.
 | mesh | blockMesh + snappyHexMesh, 2.77 M cells, 8 prism layers on the wing |
 | result | C<sub>L</sub> = 1.157, C<sub>D</sub> = 0.0581, L/D = 19.9, C<sub>m</sub> = −0.419 (mean of the last 100 iterations) |
 
-<img width="1690" height="1040" alt="convergence" src="https://github.com/user-attachments/assets/7faff468-c34d-420e-a06d-50ee10858708" />
-
+![convergence](results/convergence.png)
 
 ## 1. Geometry and flow conditions
 
-<img width="1400" height="1008" alt="geometry" src="https://github.com/user-attachments/assets/8e7d1087-4bc9-4de0-ab47-e1b03b5da495" />
-
+![geometry](results/geometry.png)
 
 | | |
 |---|---|
@@ -88,8 +86,7 @@ struggled with it. I rebuilt the surface instead of fighting the mesher:
 - Extend the root 20 mm through the symmetry plane, so snappy cuts the surface cleanly instead
   of trying to snap a free edge that lies exactly on a boundary.
 
-<img width="1540" height="770" alt="wing_repair_check" src="https://github.com/user-attachments/assets/5797e932-4a74-49ab-91a3-fde95ea1250b" />
-
+![repair](results/wing_repair_check.png)
 
 ## 4. Solution strategy
 
@@ -106,8 +103,7 @@ struggled with it. I rebuilt the surface instead of fighting the mesher:
 
 ## 5. Results and discussion
 
-<img width="1690" height="585" alt="lifting_line" src="https://github.com/user-attachments/assets/20bce409-c91a-4ad9-af3f-d6afbf3c79c9" />
-
+![lifting line](results/lifting_line.png)
 
 | | lifting line + XFOIL | RANS k-ω SST |
 |---|---|---|
